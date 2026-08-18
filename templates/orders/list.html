@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card p-4 border-0 shadow-sm mb-4" style="border-radius: 12px; background-color: #ffffff;">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+      <h3 class="font-extrabold m-0" style="font-family: 'Outfit', sans-serif; font-weight: 700; color: #1e293b;">Orders Registry</h3>
+      <p class="text-xs text-slate-400 m-0">Fulfill customer orders, allocate stock, check SLA deadlines, and monitor fulfillment steps</p>
+    </div>
+    <a class="btn btn-sm btn-indigo px-3" href="{{url_for('orders.create')}}">
+      <i class="bi bi-plus-lg me-1"></i>New Order
+    </a>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-hover align-middle m-0">
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>Customer</th>
+          <th>Requested Priority</th>
+          <th>System Priority Score</th>
+          <th>Status</th>
+          <th class="text-center" style="width: 120px;">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for o in orders %}
+        <tr>
+          <td class="font-bold text-slate-800">#{{o.id}}</td>
+          <td>{{o.customer}}</td>
+          <td>
+            <span class="badge text-bg-{{'danger' if o.requested_priority=='Urgent' else 'warning' if o.requested_priority=='High' else 'secondary'}} text-white">
+              {{o.requested_priority or o.priority or 'Normal'}}
+            </span>
+          </td>
+          <td>
+            {% set score = o.priority_score or 0 %}
+            {% if score >= 90 %}
+              <span class="badge text-white font-bold px-2.5 py-1 rounded" style="background-color: #ef4444; font-size: 0.82rem;">{{ score }}/100 (Critical)</span>
+            {% elif score >= 75 %}
+              <span class="badge text-white font-bold px-2.5 py-1 rounded" style="background-color: #f97316; font-size: 0.82rem;">{{ score }}/100 (High)</span>
+            {% elif score >= 50 %}
+              <span class="badge text-dark font-bold px-2.5 py-1 rounded" style="background-color: #eab308; font-size: 0.82rem;">{{ score }}/100 (Normal)</span>
+            {% else %}
+              <span class="badge text-white font-bold px-2.5 py-1 rounded" style="background-color: #6b7280; font-size: 0.82rem;">{{ score }}/100 (Low)</span>
+            {% endif %}
+          </td>
+          <td>
+            <span class="badge bg-light text-dark font-bold">{{o.status}}</span>
+          </td>
+          <td class="text-center">
+            <a class="btn btn-xs btn-outline-primary py-1 px-3 font-bold text-xs" style="border-radius: 4px;" href="{{url_for('orders.details',order_id=o.id)}}">Open</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

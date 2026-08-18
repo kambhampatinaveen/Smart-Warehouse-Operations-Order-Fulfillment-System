@@ -1,0 +1,498 @@
+/* Import Inter and Outfit Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --primary-color: #2874f0; /* Flipkart Blue */
+  --secondary-color: #ffe11b; /* Flipkart Yellow */
+  --accent-color: #388e3c; /* Success Green */
+  --danger-color: #fb641b; /* Flipkart Orange Accent */
+  --bg-color: #f1f3f6; /* Flipkart Light Grey Body */
+  --card-border-radius: 8px; /* Clean rectangular corners like e-commerce */
+  --sidebar-width: 260px;
+  --transition-speed: 0.25s;
+  --sidebar-bg: #0a1128; /* Deep dark navy matching the screenshot */
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-color);
+  color: #212121;
+  margin: 0;
+  padding: 0;
+}
+
+h1, h2, h3, h4, h5, h6, .brand-title, .sidebar-title {
+  font-family: 'Outfit', sans-serif;
+}
+
+/* App Layout Structure with modern Grid */
+.app-container {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) 1fr;
+  min-height: 100vh;
+}
+
+/* Sidebar Styling - Flipkart Operations Seller Style */
+.sidebar {
+  background: var(--sidebar-bg);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar-header {
+  padding: 20px 24px;
+  background-color: #2874f0; /* Flipkart Blue Header Accent */
+}
+
+.brand-link {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sidebar-logo {
+  font-size: 1.6rem;
+}
+
+.sidebar-title {
+  color: #ffffff;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.sidebar-nav {
+  flex-grow: 1;
+  padding: 20px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-y: auto;
+}
+
+/* Sidebar Nav Items */
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  color: #b2c2d8;
+  text-decoration: none;
+  border-radius: 24px; /* Pill shaped button like the screenshot */
+  font-weight: 500;
+  font-size: 0.92rem;
+  transition: all 0.2s ease;
+}
+
+.nav-item i {
+  font-size: 1.15rem;
+}
+
+.nav-item:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.nav-item.active {
+  background-color: #2874f0;
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 2px 5px rgba(40, 116, 240, 0.2);
+}
+
+/* Sidebar Footer & User Profile */
+.sidebar-footer {
+  padding: 16px 20px;
+  background-color: #121c2c;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  background: var(--secondary-color);
+  color: #172337;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.user-name {
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.user-role {
+  color: #8798ad;
+  font-size: 0.72rem;
+}
+
+/* Main Content Area Styling */
+.main-content {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* Top Navigation Header like Official Websites */
+.top-navbar {
+  background-color: #ffffff;
+  padding: 14px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.search-bar-container {
+  display: flex;
+  align-items: center;
+  background-color: #f0f2f5;
+  border-radius: 4px;
+  padding: 6px 12px;
+  width: 400px;
+  max-width: 100%;
+}
+
+.search-bar-container input {
+  border: none;
+  background: transparent;
+  outline: none;
+  padding-left: 8px;
+  width: 100%;
+  font-size: 0.88rem;
+  color: #212121;
+}
+
+.search-bar-container i {
+  color: #878787;
+}
+
+.top-navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.action-link {
+  color: #212121;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color var(--transition-speed);
+}
+
+.action-link:hover {
+  color: #2874f0;
+}
+
+.notification-badge-container {
+  position: relative;
+}
+
+.badge-dot {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 8px;
+  height: 8px;
+  background-color: var(--danger-color);
+  border-radius: 50%;
+}
+
+/* Content Body */
+.content-body {
+  flex-grow: 1;
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Flipkart-Style Promotional Hero Banner */
+.hero-banner {
+  background: linear-gradient(135deg, #2874f0 0%, #0c52c9 100%);
+  color: #ffffff;
+  border-radius: var(--card-border-radius);
+  padding: 30px;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+}
+
+.hero-banner::after {
+  content: "";
+  position: absolute;
+  right: -100px;
+  bottom: -100px;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0) 70%);
+  border-radius: 50%;
+}
+
+.hero-tagline {
+  background-color: rgba(255, 255, 255, 0.15);
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
+}
+
+.hero-title {
+  font-size: 1.85rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.hero-subtitle {
+  font-size: 0.95rem;
+  opacity: 0.9;
+  margin-bottom: 0;
+}
+
+/* Redesigned Metric Cards - Official E-commerce Seller Style */
+.card {
+  border: 1px solid #e0e0e0;
+  border-radius: var(--card-border-radius);
+  background-color: #ffffff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.metric {
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.metric-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.metric-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #878787;
+  margin-bottom: 6px;
+}
+
+.metric-value {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #212121;
+}
+
+.metric-icon {
+  font-size: 2.2rem;
+  opacity: 0.85;
+}
+
+/* Metric Colors */
+.metric-critical { border-left: 4px solid var(--danger-color); }
+.metric-critical .metric-icon { color: var(--danger-color); }
+
+.metric-warning { border-left: 4px solid #f5a623; }
+.metric-warning .metric-icon { color: #f5a623; }
+
+.metric-primary { border-left: 4px solid var(--primary-color); }
+.metric-primary .metric-icon { color: var(--primary-color); }
+
+.metric-success { border-left: 4px solid var(--accent-color); }
+.metric-success .metric-icon { color: var(--accent-color); }
+
+/* Premium Grid Elements and Workflow Lists */
+.workflow-step {
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #ffffff;
+  transition: background-color 0.2s;
+}
+
+.workflow-step:hover {
+  background-color: #f9fbfd;
+}
+
+.workflow-step-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: #2874f0;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.75rem;
+}
+
+/* Tables Styling */
+.table {
+  background-color: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  overflow: hidden;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.table th {
+  background-color: #f5f7fa;
+  color: #212121;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.03em;
+  padding: 14px 16px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #f1f1f1;
+  color: #212121;
+  font-size: 0.88rem;
+}
+
+/* Badges styling */
+.badge {
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 2px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+
+/* Standard official buttons */
+.btn-primary {
+  background-color: #fb641b !important; /* Flipkart Orange Action Button */
+  border-color: #fb641b !important;
+  color: #ffffff !important;
+  font-weight: 700;
+  text-transform: uppercase;
+  border-radius: 2px;
+  font-size: 0.85rem;
+  box-shadow: 0 1px 2px 0 rgba(0,0,0,.2);
+}
+
+.btn-primary:hover {
+  background-color: #e25816 !important;
+  border-color: #e25816 !important;
+}
+
+.btn-indigo, .btn-indigo-fill {
+  background-color: #2874f0 !important;
+  border-color: #2874f0 !important;
+  color: #ffffff !important;
+  font-weight: 700;
+  text-transform: uppercase;
+  border-radius: 2px;
+  font-size: 0.85rem;
+}
+
+.btn-indigo:hover {
+  background-color: #1455c5 !important;
+  border-color: #1455c5 !important;
+}
+
+.btn-outline-primary {
+  color: #2874f0 !important;
+  border-color: #2874f0 !important;
+  font-weight: 700;
+  text-transform: uppercase;
+  border-radius: 2px;
+  font-size: 0.85rem;
+}
+
+.btn-outline-primary:hover {
+  background-color: rgba(40, 116, 240, 0.05) !important;
+}
+
+/* Scrollbar tweaks */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Responsiveness (Desktop vs Mobile/Tablet) */
+@media (max-width: 767.98px) {
+  .app-container {
+    grid-template-columns: 1fr;
+  }
+  
+  .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: var(--sidebar-width);
+    height: 100vh;
+    transform: translateX(-100%);
+    transition: transform var(--transition-speed) ease-in-out;
+  }
+  
+  .sidebar.open {
+    transform: translateX(0);
+  }
+  
+  .main-content {
+    margin-left: 0;
+  }
+}

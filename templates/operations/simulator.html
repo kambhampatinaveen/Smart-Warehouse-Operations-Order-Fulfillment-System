@@ -1,0 +1,177 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h2>🎮 What-If Scenario Simulator</h2>
+    <p class="text-muted mb-0">Simulate inventory allocation strategies under shortages without modifying the real database</p>
+  </div>
+</div>
+
+<div class="row g-4">
+  <!-- Input Form -->
+  <div class="col-lg-5">
+    <div class="card shadow-sm p-4 h-100">
+      <h5 class="text-slate-800 font-bold mb-4">Simulation Input Parameters</h5>
+      
+      <form method="post" action="{{ url_for('operations.simulator') }}">
+        <div class="mb-3">
+          <label class="form-label text-slate-700 font-bold">AVAILABLE STOCK</label>
+          <input type="number" name="available_stock" class="form-control" value="{{ result.available_stock if result else 7 }}" required min="0">
+        </div>
+        
+        <div class="border-top border-slate-100 my-4"></div>
+        
+        <h6 class="text-slate-700 font-black mb-3 text-indigo-600">ORDER A</h6>
+        <div class="mb-3">
+          <label class="form-label text-slate-600 font-medium">Customer Type</label>
+          <select name="tier_a" class="form-select">
+            <option value="Premium" {% if result and result.tier_a == 'Premium' %}selected{% elif not result %}selected{% endif %}>Premium</option>
+            <option value="Standard" {% if result and result.tier_a == 'Standard' %}selected{% endif %}>Standard</option>
+          </select>
+        </div>
+        
+        <div class="row g-3 mb-3">
+          <div class="col-6">
+            <label class="form-label text-slate-600 font-medium">Quantity Required</label>
+            <input type="number" name="qty_a" class="form-control" value="{{ result.qty_a if result else 10 }}" required min="1">
+          </div>
+          <div class="col-6">
+            <label class="form-label text-slate-600 font-medium">Requested Priority</label>
+            <select name="pri_a" class="form-select">
+              <option value="Urgent" {% if result and result.pri_a == 'Urgent' %}selected{% elif not result %}selected{% endif %}>Urgent</option>
+              <option value="High" {% if result and result.pri_a == 'High' %}selected{% endif %}>High</option>
+              <option value="Normal" {% if result and result.pri_a == 'Normal' %}selected{% endif %}>Normal</option>
+              <option value="Low" {% if result and result.pri_a == 'Low' %}selected{% endif %}>Low</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="mb-3">
+          <label class="form-label text-slate-600 font-medium">Delivery Deadline</label>
+          <select name="deadline_a" class="form-select">
+            <option value="30 Minutes" {% if result and result.deadline_a == '30 Minutes' %}selected{% endif %}>30 Minutes</option>
+            <option value="1 Hour" {% if result and result.deadline_a == '1 Hour' %}selected{% elif not result %}selected{% endif %}>1 Hour</option>
+            <option value="2 Hours" {% if result and result.deadline_a == '2 Hours' %}selected{% endif %}>2 Hours</option>
+            <option value="4 Hours" {% if result and result.deadline_a == '4 Hours' %}selected{% endif %}>4 Hours</option>
+            <option value="24 Hours" {% if result and result.deadline_a == '24 Hours' %}selected{% endif %}>24 Hours</option>
+          </select>
+        </div>
+        
+        <div class="border-top border-slate-100 my-4"></div>
+        
+        <h6 class="text-slate-700 font-black mb-3 text-emerald-600">ORDER B</h6>
+        <div class="mb-3">
+          <label class="form-label text-slate-600 font-medium">Customer Type</label>
+          <select name="tier_b" class="form-select">
+            <option value="Premium" {% if result and result.tier_b == 'Premium' %}selected{% endif %}>Premium</option>
+            <option value="Standard" {% if result and result.tier_b == 'Standard' %}selected{% elif not result %}selected{% endif %}>Standard</option>
+          </select>
+        </div>
+        
+        <div class="row g-3 mb-3">
+          <div class="col-6">
+            <label class="form-label text-slate-600 font-medium">Quantity Required</label>
+            <input type="number" name="qty_b" class="form-control" value="{{ result.qty_b if result else 5 }}" required min="1">
+          </div>
+          <div class="col-6">
+            <label class="form-label text-slate-600 font-medium">Requested Priority</label>
+            <select name="pri_b" class="form-select">
+              <option value="Urgent" {% if result and result.pri_b == 'Urgent' %}selected{% endif %}>Urgent</option>
+              <option value="High" {% if result and result.pri_b == 'High' %}selected{% endif %}>High</option>
+              <option value="Normal" {% if result and result.pri_b == 'Normal' %}selected{% elif not result %}selected{% endif %}>Normal</option>
+              <option value="Low" {% if result and result.pri_b == 'Low' %}selected{% endif %}>Low</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="mb-4">
+          <label class="form-label text-slate-600 font-medium">Delivery Deadline</label>
+          <select name="deadline_b" class="form-select">
+            <option value="30 Minutes" {% if result and result.deadline_b == '30 Minutes' %}selected{% endif %}>30 Minutes</option>
+            <option value="1 Hour" {% if result and result.deadline_b == '1 Hour' %}selected{% endif %}>1 Hour</option>
+            <option value="2 Hours" {% if result and result.deadline_b == '2 Hours' %}selected{% endif %}>2 Hours</option>
+            <option value="4 Hours" {% if result and result.deadline_b == '4 Hours' %}selected{% endif %}>4 Hours</option>
+            <option value="6 Hours" {% if result and result.deadline_b == '6 Hours' %}selected{% elif not result %}selected{% endif %}>6 Hours</option>
+            <option value="24 Hours" {% if result and result.deadline_b == '24 Hours' %}selected{% endif %}>24 Hours</option>
+          </select>
+        </div>
+        
+        <button type="submit" class="btn btn-primary w-full py-2.5 font-bold shadow-sm">
+          Run Scenario Simulation
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Simulation Results (Section 8) -->
+  <div class="col-lg-7">
+    <div class="card shadow-sm p-4 h-100 bg-white">
+      <h5 class="text-slate-800 font-bold mb-4">Simulation Outputs & Decisions</h5>
+      
+      {% if result %}
+        <div class="flex flex-col gap-4">
+          
+          <!-- Available stock header -->
+          <div class="p-3 bg-light rounded-xl border border-slate-100 flex items-center justify-between">
+            <span class="text-sm font-bold text-slate-700">AVAILABLE STOCK</span>
+            <span class="fs-5 font-black text-indigo-600">{{ result.available_stock }} units</span>
+          </div>
+
+          <!-- Order A Output -->
+          <div class="p-3 border border-indigo-100 rounded-2xl bg-indigo-50/50">
+            <h6 class="text-indigo-800 font-black mb-3">ORDER A</h6>
+            <div class="row g-2 text-xs font-semibold text-slate-700">
+              <div class="col-6">Required: <span class="text-dark">{{ result.qty_a }} units</span></div>
+              <div class="col-6">Priority Score: <span class="text-indigo-600 font-bold">{{ result.score_a }} / 100</span></div>
+              <div class="col-6">Priority Level: <span class="badge bg-danger">{{ result.priority_a }}</span></div>
+              <div class="col-6">Allocation: <span class="text-success font-black">{{ result.alloc_a }} units</span></div>
+              <div class="col-6">Shortage: <span class="text-danger">{{ result.shortage_a }} units</span></div>
+            </div>
+            <div class="mt-3 border-top border-indigo-100 pt-2 text-xs">
+              <div class="font-bold text-indigo-900">Decision:</div>
+              <div class="text-indigo-800 font-semibold mb-1">{{ result.decision_a }}</div>
+              <div class="text-slate-600 font-normal">Reason: {{ result.reason_a }}</div>
+            </div>
+          </div>
+          
+          <!-- Order B Output -->
+          <div class="p-3 border border-slate-200 rounded-2xl bg-light">
+            <h6 class="text-slate-800 font-black mb-3">ORDER B</h6>
+            <div class="row g-2 text-xs font-semibold text-slate-700">
+              <div class="col-6">Required: <span class="text-dark">{{ result.qty_b }} units</span></div>
+              <div class="col-6">Priority Score: <span class="text-indigo-600 font-bold">{{ result.score_b }} / 100</span></div>
+              <div class="col-6">Priority Level: <span class="badge bg-primary">{{ result.priority_b }}</span></div>
+              <div class="col-6">Allocation: <span class="text-success font-black">{{ result.alloc_b }} units</span></div>
+              <div class="col-6">Shortage: <span class="text-danger">{{ result.shortage_b }} units</span></div>
+            </div>
+            <div class="mt-3 border-top border-slate-200 pt-2 text-xs">
+              <div class="font-bold text-slate-900">Decision:</div>
+              <div class="text-slate-800 font-semibold mb-1">{{ result.decision_b }}</div>
+              <div class="text-slate-600 font-normal">Reason: {{ result.reason_b }}</div>
+            </div>
+          </div>
+
+          <!-- Final Decision Summary Card -->
+          <div class="border-top border-slate-100 pt-3">
+            <h6 class="text-slate-800 font-bold mb-2">FINAL DECISION SUMMARY:</h6>
+            <div class="bg-indigo-900 text-white rounded-xl p-3.5 font-mono text-sm leading-relaxed whitespace-pre-line shadow-sm">
+              {{ result.explanation }}
+            </div>
+          </div>
+          
+          <div class="text-center text-xs text-slate-400">
+            <i class="bi bi-shield-check me-1"></i>Note: This simulation did not affect any real database records or worker statuses.
+          </div>
+        </div>
+      {% else %}
+        <div class="d-flex flex-column align-items-center justify-content-center h-100 text-center py-5">
+          <div class="display-3 text-slate-200 mb-3"><i class="bi bi-play-circle"></i></div>
+          <h6 class="text-slate-700 font-bold">Awaiting Simulation Parameters</h6>
+          <p class="text-slate-400 max-w-xs mx-auto text-sm">Specify the stock and order details on the left, and run the simulation to see the automated priority score calculations and decisions output.</p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

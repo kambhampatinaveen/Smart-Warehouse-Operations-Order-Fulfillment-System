@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card p-4 border-0 shadow-sm mb-4" style="border-radius: 12px; background-color: #ffffff;">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+      <h3 class="font-extrabold m-0" style="font-family: 'Outfit', sans-serif; font-weight: 700; color: #1e293b;">Dispatch Tracking Control</h3>
+      <p class="text-xs text-slate-400 m-0">Assign shipping carriers, document tracking numbers, and confirm gate dispatches</p>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-hover align-middle m-0">
+      <thead>
+        <tr>
+          <th>Order</th>
+          <th>Customer</th>
+          <th>Priority</th>
+          <th>Status</th>
+          <th>Carrier / Tracking</th>
+          <th class="text-center" style="width: 320px;">Gate Dispatch Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for d in rows %}
+        <tr>
+          <td class="font-bold text-slate-800">#{{d.order_id}}</td>
+          <td>{{d.customer}}</td>
+          <td>
+            <span class="badge {% if d.priority == 'Urgent' %}bg-danger{% elif d.priority == 'High' %}bg-warning text-dark{% else %}bg-secondary{% endif %} text-white font-bold">
+              {{ d.priority or 'Normal' }}
+            </span>
+          </td>
+          <td>
+            <span class="badge bg-light text-dark font-bold">{{d.status}}</span>
+          </td>
+          <td class="font-mono text-xs">
+            {% if d.carrier or d.tracking %}
+              <span class="text-slate-800 font-bold">{{d.carrier or '-'}}</span> / <span class="text-slate-500">{{d.tracking or '-'}}</span>
+            {% else %}
+              <span class="text-slate-400">Not Assigned</span>
+            {% endif %}
+          </td>
+          <td>
+            {% if d.status=='Ready' %}
+              <form method="post" action="{{url_for('dispatch.ship',dispatch_id=d.id)}}" class="d-flex gap-1 align-items-center m-0">
+                <input name="carrier" class="form-control form-control-sm" placeholder="Carrier" style="border-radius: 4px;" required>
+                <input name="tracking" class="form-control form-control-sm" placeholder="Tracking" style="border-radius: 4px;" required>
+                <button class="btn btn-xs btn-primary font-bold px-3 py-1" style="border-radius: 4px;">Ship</button>
+              </form>
+            {% else %}
+              <span class="badge bg-success-subtle text-success font-bold d-inline-block px-3 py-1">Shipped</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

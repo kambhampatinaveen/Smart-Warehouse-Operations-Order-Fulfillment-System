@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card p-4 border-0 shadow-sm mb-4" style="border-radius: 12px; background-color: #ffffff;">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+      <h3 class="font-extrabold m-0" style="font-family: 'Outfit', sans-serif; font-weight: 700; color: #1e293b;">Inventory Catalog</h3>
+      <p class="text-xs text-slate-400 m-0">Manage products, physical locations, stock levels, and safety thresholds</p>
+    </div>
+    <div class="d-flex gap-2">
+      <a class="btn btn-sm btn-outline-primary px-3" href="{{url_for('inventory.low')}}">
+        <i class="bi bi-exclamation-octagon me-1"></i>Low Stock
+      </a>
+      <a class="btn btn-sm btn-indigo px-3" href="{{url_for('inventory.add')}}">
+        <i class="bi bi-plus-lg me-1"></i>Add Product
+      </a>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-hover align-middle m-0">
+      <thead>
+        <tr>
+          <th>SKU</th>
+          <th>Product</th>
+          <th>Location</th>
+          <th class="text-center">Stock</th>
+          <th class="text-center">Reserved</th>
+          <th class="text-center">Available</th>
+          <th>Status</th>
+          <th class="text-center" style="width: 180px;">Adjust Stock</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for x in items %}
+        <tr>
+          <td class="font-mono text-xs font-bold text-slate-500">{{x.sku}}</td>
+          <td class="font-bold text-slate-800">{{x.name}}</td>
+          <td>
+            <span class="badge bg-light text-dark font-mono">{{x.location}}</span>
+          </td>
+          <td class="text-center font-bold">{{x.quantity}}</td>
+          <td class="text-center text-slate-400">{{x.reserved}}</td>
+          <td class="text-center font-bold {% if x.available <= x.reorder_level %}text-danger{% else %}text-success{% endif %}">
+            {{x.available}}
+          </td>
+          <td>
+            {% if x.available <= x.reorder_level %}
+              <span class="badge bg-danger-subtle text-danger font-bold">Reorder {{x.reorder_qty}}</span>
+            {% else %}
+              <span class="badge bg-success-subtle text-success font-bold">Healthy</span>
+            {% endif %}
+          </td>
+          <td>
+            <form method="post" action="{{url_for('inventory.adjust',product_id=x.id)}}" class="d-flex gap-1 align-items-center">
+              <input class="form-control form-control-sm text-center" name="delta" type="number" placeholder="±qty" style="width: 70px; border-radius: 4px;" required>
+              <button class="btn btn-xs btn-outline-primary py-1 px-2.5 font-bold text-xs" style="border-radius: 4px;">Update</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

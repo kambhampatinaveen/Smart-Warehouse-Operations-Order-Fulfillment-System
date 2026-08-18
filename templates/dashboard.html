@@ -1,0 +1,270 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<!-- Live Status Bar -->
+<div class="d-flex align-items-center justify-content-between mb-4 mt-2">
+  <div class="d-flex align-items-center gap-2">
+    <span style="font-size: 0.95rem; font-weight: 500; color: #475569;">Real-time warehouse operations and decision intelligence</span>
+    <span class="d-flex align-items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full" style="color: #10b981; background-color: #ecfdf5; font-size: 0.78rem;">
+      <span class="d-inline-block rounded-full" style="width: 6px; height: 6px; background-color: #10b981;"></span>
+      Live – Updated {{ updated_time }}
+    </span>
+  </div>
+</div>
+
+<!-- Stats Cards Row (Screenshot layout) -->
+<div class="row g-3 mb-4">
+  <!-- Card 1: Total Orders -->
+  <div class="col-sm-6 col-md-4 col-lg-2">
+    <div class="card p-3 h-100 position-relative border-0 shadow-sm" style="border-radius: 12px; background-color: #ffffff;">
+      <div class="d-flex align-items-center mb-3">
+        <i class="bi bi-cart3 fs-4 text-primary"></i>
+      </div>
+      <div class="display-5 fw-extrabold text-slate-800 mb-1" style="font-family: 'Outfit', sans-serif; font-size: 2.2rem; font-weight: 800;">{{ total_active }}</div>
+      <div class="text-xs font-bold text-slate-700 mb-1" style="font-size: 0.8rem;">Total Active Orders</div>
+      <div class="text-xs" style="color: #10b981; font-weight: 500;">+6 from yesterday</div>
+    </div>
+  </div>
+  <!-- Card 2: Critical Orders -->
+  <div class="col-sm-6 col-md-4 col-lg-2">
+    <div class="card p-3 h-100 position-relative border-0 shadow-sm" style="border-radius: 12px; background-color: #ffffff;">
+      <span class="position-absolute" style="top: 15px; right: 15px; width: 6px; height: 6px; background-color: #ef4444; border-radius: 50%;"></span>
+      <div class="d-flex align-items-center mb-3">
+        <i class="bi bi-exclamation-circle fs-4 text-danger"></i>
+      </div>
+      <div class="display-5 fw-extrabold text-danger mb-1" style="font-family: 'Outfit', sans-serif; font-size: 2.2rem; font-weight: 800;">{{ metrics.critical_orders }}</div>
+      <div class="text-xs font-bold text-slate-700 mb-1" style="font-size: 0.8rem;">Critical Orders</div>
+      <div class="text-xs" style="color: #10b981; font-weight: 500;">+2 from last hour</div>
+    </div>
+  </div>
+  <!-- Card 3: Pending Fulfillment -->
+  <div class="col-sm-6 col-md-4 col-lg-2">
+    <div class="card p-3 h-100 position-relative border-0 shadow-sm" style="border-radius: 12px; background-color: #ffffff;">
+      <div class="d-flex align-items-center mb-3">
+        <i class="bi bi-clock fs-4" style="color: #f97316;"></i>
+      </div>
+      <div class="display-5 fw-extrabold text-slate-800 mb-1" style="font-family: 'Outfit', sans-serif; font-size: 2.2rem; font-weight: 800;">{{ pending_fulfillment }}</div>
+      <div class="text-xs font-bold text-slate-700 mb-1" style="font-size: 0.8rem;">Pending Fulfillment</div>
+      <div class="text-xs" style="color: #10b981; font-weight: 500;">-3 cleared this hour</div>
+    </div>
+  </div>
+  <!-- Card 4: Low Stock SKUs -->
+  <div class="col-sm-6 col-md-4 col-lg-2">
+    <div class="card p-3 h-100 position-relative border-0 shadow-sm" style="border-radius: 12px; background-color: #ffffff;">
+      <div class="d-flex align-items-center mb-3">
+        <i class="bi bi-box-seam fs-4" style="color: #f5a623;"></i>
+      </div>
+      <div class="display-5 fw-extrabold text-slate-800 mb-1" style="font-family: 'Outfit', sans-serif; font-size: 2.2rem; font-weight: 800;">{{ low_stock_skus }}</div>
+      <div class="text-xs font-bold text-slate-700 mb-1" style="font-size: 0.8rem;">Low Stock SKUs</div>
+      <div class="text-xs" style="color: #ef4444; font-weight: 500;">+1 since last check</div>
+    </div>
+  </div>
+  <!-- Card 5: Open Exceptions -->
+  <div class="col-sm-6 col-md-4 col-lg-2">
+    <div class="card p-3 h-100 position-relative border-0 shadow-sm" style="border-radius: 12px; background-color: #ffffff;">
+      <span class="position-absolute" style="top: 15px; right: 15px; width: 6px; height: 6px; background-color: #ef4444; border-radius: 50%;"></span>
+      <div class="d-flex align-items-center mb-3">
+        <i class="bi bi-exclamation-triangle fs-4 text-danger"></i>
+      </div>
+      <div class="display-5 fw-extrabold text-slate-800 mb-1" style="font-family: 'Outfit', sans-serif; font-size: 2.2rem; font-weight: 800;">{{ open_exceptions }}</div>
+      <div class="text-xs font-bold text-slate-700 mb-1" style="font-size: 0.8rem;">Open Exceptions</div>
+      <div class="text-xs text-slate-400" style="font-weight: 500;">-- no change</div>
+    </div>
+  </div>
+  <!-- Card 6: Active Workers -->
+  <div class="col-sm-6 col-md-4 col-lg-2">
+    <div class="card p-3 h-100 position-relative border-0 shadow-sm" style="border-radius: 12px; background-color: #ffffff;">
+      <div class="d-flex align-items-center mb-3">
+        <i class="bi bi-people fs-4 text-success"></i>
+      </div>
+      <div class="d-flex align-items-baseline mb-1">
+        <span class="display-5 fw-extrabold text-slate-800" style="font-family: 'Outfit', sans-serif; font-size: 2.2rem; font-weight: 800;">{{ total_workers }}</span>
+        <span class="text-xs text-slate-400 ms-1" style="font-size: 0.72rem;">{{ available_workers }} available</span>
+      </div>
+      <div class="text-xs font-bold text-slate-700 mb-1" style="font-size: 0.8rem;">Active Workers</div>
+      <div class="text-xs" style="color: #10b981; font-weight: 500;">+1 shift started</div>
+    </div>
+  </div>
+</div>
+
+<!-- Order Pipeline (Fulfillment Flow Tracker) -->
+<div class="card p-4 mb-4 border-0 shadow-sm" style="border-radius: 12px; background-color: #ffffff;">
+  <div class="d-flex align-items-center justify-content-between mb-4">
+    <div>
+      <h5 class="text-slate-800 font-extrabold m-0" style="font-family: 'Outfit', sans-serif; font-size: 1.15rem; font-weight: 700;">Order Pipeline</h5>
+      <span class="text-xs text-slate-400" style="font-size: 0.8rem;">{{ total_active }} total orders across all stages</span>
+    </div>
+    <a href="{{ url_for('orders.index') }}" class="text-decoration-none font-bold text-xs" style="color: #2874f0; font-size: 0.82rem;">View all <i class="bi bi-chevron-right" style="font-size: 0.7rem;"></i></a>
+  </div>
+
+  <!-- Pipeline Stages Boxes -->
+  <div class="d-flex justify-content-between align-items-center gap-1 mb-4 flex-wrap">
+    {% for label, count, color_class, bg_color in [
+      ('Created', pipe_counts.Created, 'text-slate-500', '#94a3b8'),
+      ('Allocated', pipe_counts.Allocated, 'text-primary', '#2874f0'),
+      ('Picking', pipe_counts.Picking, 'text-warning-emphasis', '#f97316'),
+      ('Packing', pipe_counts.Packing, 'text-warning-emphasis', '#ea580c'),
+      ('Quality Check', pipe_counts.QC, 'text-warning', '#eab308'),
+      ('Ready', pipe_counts.Ready, 'text-success', '#10b981'),
+      ('Dispatched', pipe_counts.Dispatched, 'text-success', '#059669')
+    ] %}
+    <div class="text-center position-relative flex-grow-1" style="min-width: 90px; max-width: 140px;">
+      <div class="mb-2 font-extrabold fs-5 text-slate-800" style="font-family: 'Outfit', sans-serif; font-weight: 700;">{{ count }}</div>
+      <div class="py-2.5 rounded-lg text-xs font-bold shadow-sm" style="background-color: {{ bg_color }}; color: #ffffff; min-height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 8px;">
+        {{ label }}
+      </div>
+    </div>
+    {% if not loop.last %}
+      <i class="bi bi-chevron-right text-slate-300 fs-6"></i>
+    {% endif %}
+    {% endfor %}
+  </div>
+
+  <!-- Segmented progress bar tracker -->
+  <div class="progress" style="height: 8px; border-radius: 4px; overflow: hidden; background-color: #f1f5f9;">
+    <div class="progress-bar" role="progressbar" style="width: 14.2%; background-color: #94a3b8;" aria-label="Created progress"></div>
+    <div class="progress-bar" role="progressbar" style="width: 14.2%; background-color: #2874f0;" aria-label="Allocated progress"></div>
+    <div class="progress-bar" role="progressbar" style="width: 14.2%; background-color: #f97316;" aria-label="Picking progress"></div>
+    <div class="progress-bar" role="progressbar" style="width: 14.2%; background-color: #ea580c;" aria-label="Packing progress"></div>
+    <div class="progress-bar" role="progressbar" style="width: 14.2%; background-color: #eab308;" aria-label="QC progress"></div>
+    <div class="progress-bar" role="progressbar" style="width: 14.2%; background-color: #10b981;" aria-label="Ready progress"></div>
+    <div class="progress-bar" role="progressbar" style="width: 14.2%; background-color: #059669;" aria-label="Dispatched progress"></div>
+  </div>
+  <div class="d-flex justify-content-between mt-2 text-xs text-slate-400 font-bold" style="font-size: 0.72rem;">
+    <span>Created</span>
+    <span>Dispatched</span>
+  </div>
+</div>
+
+<div class="row g-4">
+  <!-- Left Side: Decision Center -->
+  <div class="col-lg-8">
+    <div class="card p-4 border-0 shadow-sm h-100" style="border-radius: 12px; background-color: #ffffff;">
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <div class="d-flex align-items-center gap-2">
+          <i class="bi bi-lightning-charge text-primary fs-5" style="color: #2874f0 !important;"></i>
+          <h5 class="text-slate-800 font-extrabold m-0" style="font-family: 'Outfit', sans-serif; font-size: 1.15rem; font-weight: 700;">Decision Center</h5>
+          <span class="text-xs text-slate-400 ms-1" style="font-size: 0.8rem;">AI-generated actionable recommendations</span>
+        </div>
+        {% if decisions %}
+          <span class="badge bg-danger text-white rounded-pill text-xs font-bold" style="font-size: 0.72rem;">{{ decisions|length }} critical</span>
+        {% endif %}
+      </div>
+      
+      {% if decisions %}
+        <div class="d-flex flex-column gap-3 mt-2">
+          {% for d in decisions %}
+          <div class="p-3 rounded-xl border border-slate-100 bg-light shadow-sm d-flex flex-column gap-2" style="border-radius: 8px;">
+            <div class="d-flex align-items-center justify-content-between">
+              <span class="badge {% if d.severity == 'Critical' %}bg-danger{% elif d.severity == 'High' %}bg-warning text-dark{% else %}bg-info{% endif %} font-bold text-xs uppercase px-2 py-1">
+                {{ d.severity }}
+              </span>
+              <span class="text-xs text-slate-400 font-semibold">System AI recommendation</span>
+            </div>
+            
+            <div class="text-sm font-bold text-slate-800">{{ d.problem }}</div>
+            
+            <div class="text-xs text-slate-600 bg-white p-2 rounded border border-slate-100">
+              <strong>Root Reason:</strong> {{ d.reason }}
+            </div>
+            
+            <div class="text-xs text-indigo-900 bg-indigo-50 p-2.5 rounded border border-indigo-100 font-medium">
+              <strong>Recommendation:</strong> {{ d.recommendation }}
+            </div>
+            
+            <div class="text-end mt-1">
+              <a href="{{ d.link }}" class="btn btn-xs btn-outline-primary font-bold py-1 px-2.5 text-xs" style="font-size: 0.75rem;">
+                Take Action <i class="bi bi-arrow-right-short ms-0.5"></i>
+              </a>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="text-center py-5 text-slate-500 text-sm">
+          <i class="bi bi-shield-fill-check text-success fs-2 mb-2 d-block"></i>
+          No critical system bottlenecks or stock exceptions currently active.
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Right Side: Top Priority Order & Status Distribution Chart -->
+  <div class="col-lg-4">
+    <!-- Top Priority Order -->
+    <div class="card p-4 border-0 shadow-sm mb-4" style="border-radius: 12px; background-color: #ffffff;">
+      <div class="d-flex align-items-center gap-2 mb-3">
+        <i class="bi bi-graph-up-arrow text-danger fs-5"></i>
+        <h5 class="text-slate-800 font-extrabold m-0" style="font-family: 'Outfit', sans-serif; font-size: 1.15rem; font-weight: 700;">Top Priority Order</h5>
+        <span class="text-xs text-slate-400 ms-1" style="font-size: 0.8rem;">Highest priority score active</span>
+      </div>
+      
+      {% if top_order %}
+        <div class="p-3 border border-indigo-50 bg-indigo-50/20 rounded-xl" style="border-radius: 8px;">
+          <div class="d-flex align-items-center justify-content-between mb-2">
+            <span class="text-sm font-black text-indigo-950">#{{ top_order.id }} – {{ top_order.customer }}</span>
+            <span class="badge text-white font-bold" style="background-color: #ef4444; font-size: 0.7rem;">{{ top_order.priority_score }} / 100</span>
+          </div>
+          <div class="text-xs text-slate-500 mb-2 leading-relaxed">
+            <strong>Reason:</strong> {{ top_priority_reason }}
+          </div>
+          <a href="{{ url_for('orders.details', order_id=top_order.id) }}" class="btn btn-sm btn-primary font-bold text-xs py-1.5 px-3 w-100 shadow-sm text-center">
+            View Order
+          </a>
+        </div>
+      {% else %}
+        <div class="text-center py-4 text-slate-400 text-xs">
+          No pending orders in queue.
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- Chart -->
+    <div class="card p-4 border-0 shadow-sm" style="border-radius: 12px; background-color: #ffffff;">
+      <h5 class="text-slate-800 font-extrabold mb-3" style="font-family: 'Outfit', sans-serif; font-size: 1.15rem; font-weight: 700;"><i class="bi bi-pie-chart-fill me-2" style="color: #2874f0;"></i>Status Distribution</h5>
+      <div style="max-height: 200px; position: relative;">
+        <canvas id="statusChart"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  new Chart(document.getElementById('statusChart'), {
+    type: 'doughnut',
+    data: {
+      labels: [{% for s in statuses %}'{{s.status}}',{% endfor %}],
+      datasets: [{
+        data: [{% for s in statuses %}{{s.count}},{% endfor %}],
+        backgroundColor: [
+          '#94a3b8', // Created
+          '#2874f0', // Allocated
+          '#f97316', // Picking
+          '#ea580c', // Packing
+          '#eab308', // QC passed
+          '#10b981', // Ready
+          '#059669'  // Dispatched
+        ]
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          position: 'right',
+          labels: {
+            boxWidth: 10,
+            font: {
+              family: 'Inter',
+              size: 10
+            }
+          }
+        }
+      }
+    }
+  });
+</script>
+{% endblock %}

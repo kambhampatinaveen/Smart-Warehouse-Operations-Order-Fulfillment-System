@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h2>🆕 Create New Order</h2>
+    <p class="text-muted mb-0">Specify order details, priority requests, customer tiers, and SLA limits</p>
+  </div>
+  <a class="btn btn-outline-secondary" href="{{ url_for('orders.index') }}">Back to Orders</a>
+</div>
+
+<form method="post" class="card p-4 shadow-sm max-w-lg mx-auto">
+  <div class="mb-3">
+    <label class="form-label font-medium text-slate-700">Customer Name</label>
+    <input name="customer" class="form-control" required placeholder="e.g. Acme Corp">
+  </div>
+  
+  <div class="mb-3">
+    <label class="form-label font-medium text-slate-700">Customer Tier</label>
+    <select name="customer_tier" class="form-select">
+      <option value="Standard" selected>Standard</option>
+      <option value="Premium">Premium (+10 Priority points)</option>
+    </select>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label font-medium text-slate-700">Address</label>
+    <input name="address" class="form-control" value="Vijayawada, AP" required>
+  </div>
+
+  <div class="row g-3 mb-3">
+    <div class="col-6">
+      <label class="form-label font-medium text-slate-700">Requested Priority</label>
+      <select name="priority" class="form-select">
+        <option value="Urgent">Urgent (40pts)</option>
+        <option value="High">High (28pts)</option>
+        <option value="Normal" selected>Normal (15pts)</option>
+        <option value="Low">Low (5pts)</option>
+      </select>
+    </div>
+    <div class="col-6">
+      <label class="form-label font-medium text-slate-700">SLA Duration (Hours)</label>
+      <select name="sla_hours" class="form-select">
+        <option value="0.5">30 Minutes (+50pts)</option>
+        <option value="1">1 Hour (+40pts)</option>
+        <option value="2">2 Hours (+30pts)</option>
+        <option value="4">4 Hours (+20pts)</option>
+        <option value="24" selected>24 Hours (+5pts)</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label font-medium text-slate-700">Product Selection</label>
+    <select name="product_id" class="form-select">
+      {% for p in products %}
+      <option value="{{p.id}}">{{p.sku}} - {{p.name}}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="mb-4">
+    <label class="form-label font-medium text-slate-700">Requested Quantity</label>
+    <input name="quantity" type="number" min="1" class="form-control" required placeholder="e.g. 5">
+  </div>
+
+  <button class="btn btn-primary w-full py-2.5 font-bold shadow-sm">
+    Create & Calculate Priority
+  </button>
+</form>
+{% endblock %}

@@ -1,0 +1,129 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Smart Warehouse</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="{{ url_for('static',filename='css/style.css') }}">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <a href="{{url_for('dashboard.index')}}" class="brand-link">
+          <span class="sidebar-logo"><i class="bi bi-cpu-fill text-white"></i></span>
+          <div class="d-flex flex-column">
+            <span class="sidebar-title" style="line-height: 1.1;">SmartWarehouse</span>
+            <span class="text-xs font-bold" style="font-size: 0.72rem; color: #64748b;">AI Operations</span>
+          </div>
+        </a>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-group-header" style="font-size: 0.72rem; color: #64748b; font-weight: 700; letter-spacing: 0.05em; padding: 10px 16px 4px; text-transform: uppercase;">Operations</div>
+        <a class="nav-item {% if request.blueprint == 'dashboard' %}active{% endif %}" href="{{url_for('dashboard.index')}}">
+          <i class="bi bi-grid"></i>
+          <span>Dashboard</span>
+        </a>
+        <a class="nav-item {% if request.blueprint == 'orders' %}active{% endif %}" href="{{url_for('orders.index')}}">
+          <i class="bi bi-cart"></i>
+          <span>Orders</span>
+          {% if orders_badge > 0 %}
+            <span class="badge rounded-pill bg-danger text-white ms-auto" style="font-size: 0.7rem; padding: 2px 6px;">{{ orders_badge }}</span>
+          {% endif %}
+        </a>
+        <a class="nav-item {% if request.blueprint == 'inventory' %}active{% endif %}" href="{{url_for('inventory.index')}}">
+          <i class="bi bi-box-seam"></i>
+          <span>Inventory</span>
+          {% if inventory_badge > 0 %}
+            <span class="badge rounded-pill text-white ms-auto" style="font-size: 0.7rem; padding: 2px 6px; background-color: #f97316;">{{ inventory_badge }}</span>
+          {% endif %}
+        </a>
+
+        <div class="sidebar-group-header" style="font-size: 0.72rem; color: #64748b; font-weight: 700; letter-spacing: 0.05em; padding: 14px 16px 4px; text-transform: uppercase;">Fulfillment</div>
+        <a class="nav-item {% if request.blueprint == 'picking' %}active{% endif %}" href="{{url_for('picking.index')}}">
+          <i class="bi bi-hand-index-thumb"></i>
+          <span>Picking</span>
+          {% if picking_badge > 0 %}
+            <span class="badge rounded-pill text-white ms-auto" style="font-size: 0.7rem; padding: 2px 6px; background-color: #3b82f6;">{{ picking_badge }}</span>
+          {% endif %}
+        </a>
+        <a class="nav-item {% if request.blueprint == 'packing' %}active{% endif %}" href="{{url_for('packing.index')}}">
+          <i class="bi bi-archive"></i>
+          <span>Packing</span>
+        </a>
+        <a class="nav-item {% if request.blueprint == 'dispatch' %}active{% endif %}" href="{{url_for('dispatch.index')}}">
+          <i class="bi bi-truck"></i>
+          <span>Dispatch</span>
+        </a>
+
+        <div class="sidebar-group-header" style="font-size: 0.72rem; color: #64748b; font-weight: 700; letter-spacing: 0.05em; padding: 14px 16px 4px; text-transform: uppercase;">Intelligence</div>
+        <a class="nav-item {% if request.blueprint == 'issues' %}active{% endif %}" href="{{url_for('issues.index')}}">
+          <i class="bi bi-exclamation-triangle"></i>
+          <span>Exceptions</span>
+          {% if exceptions_badge > 0 %}
+            <span class="badge rounded-pill bg-danger text-white ms-auto" style="font-size: 0.7rem; padding: 2px 6px;">{{ exceptions_badge }}</span>
+          {% endif %}
+        </a>
+        <a class="nav-item {% if request.path == '/operations/simulator' %}active{% endif %}" href="/operations/simulator">
+          <i class="bi bi-play-circle"></i>
+          <span>What-if Simulator</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer" style="padding: 16px 20px; background-color: #0c1524; border-top: 1px solid rgba(255, 255, 255, 0.05);">
+        <div class="user-profile">
+          <div class="avatar" style="background-color: #3b82f6; color: #ffffff; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem;"><i class="bi bi-person-fill text-white"></i></div>
+          <div class="user-info">
+            <span class="user-name" style="font-size: 0.85rem; font-weight: 600; color: #ffffff;">Ravi Kumar</span>
+            <span class="user-role" style="font-size: 0.72rem; color: #64748b;">Warehouse Operator</span>
+          </div>
+          <i class="bi bi-hexagon ms-auto" style="color: #64748b; font-size: 0.85rem;"></i>
+        </div>
+        <div class="text-center mt-3 border-top border-slate-800 pt-2">
+          <a href="#" class="collapse-btn text-decoration-none text-slate-500 font-bold text-xs" style="font-size: 0.75rem; color: #64748b; display: inline-flex; align-items: center; gap: 4px;">
+            <i class="bi bi-chevron-left" style="font-size: 0.7rem;"></i> Collapse
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Top Navbar like Flipkart -->
+      <header class="top-navbar d-none d-md-flex" style="background-color: #ffffff; border-bottom: 1px solid #e2e8f0; padding: 12px 24px;">
+        <div class="search-bar-container" style="background-color: #f1f5f9; border-radius: 20px; padding: 6px 16px; width: 440px;">
+          <i class="bi bi-search" style="color: #64748b; font-size: 0.9rem;"></i>
+          <input type="text" placeholder="Search orders, customers, SKU, locations..." style="border: none; background: transparent; outline: none; padding-left: 8px; width: 100%; font-size: 0.85rem; color: #1e293b;">
+        </div>
+        <div class="top-navbar-actions d-flex align-items-center gap-3">
+          <a href="#" class="action-link notification-badge-container position-relative me-2" aria-label="Notifications" style="color: #64748b;">
+            <i class="bi bi-bell-fill fs-5" style="color: #f43f5e;"></i>
+            <span class="badge bg-danger rounded-pill position-absolute" style="font-size: 0.65rem; top: -5px; right: -5px; padding: 3px 5px;">2</span>
+          </a>
+          <a href="{{ url_for('orders.create') }}" class="btn btn-primary d-flex align-items-center gap-1 font-bold px-3 py-1.5" style="border-radius: 20px; font-size: 0.85rem; background-color: #2874f0 !important; border-color: #2874f0 !important;">
+            <i class="bi bi-plus-lg"></i>New Order
+          </a>
+          <div class="avatar bg-slate-800 text-white font-bold ms-1" style="width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; background-color: #1e293b;">RK</div>
+        </div>
+      </header>
+
+      <header class="mobile-header d-md-none">
+        <button class="btn btn-dark sidebar-toggle" id="sidebarToggle" aria-label="Toggle Navigation">
+          <i class="bi bi-list"></i>
+        </button>
+        <span class="mobile-title">Smart Warehouse</span>
+      </header>
+
+      <main class="content-body py-4 px-3 px-md-4">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+
+  <script src="{{url_for('static',filename='js/common.js')}}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
