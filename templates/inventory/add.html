@@ -1,1 +1,17 @@
-{% extends 'base.html' %}{% block content %}<h2>Add Product</h2><form method="post" class="row g-3">{% for n,l,t in [('sku','SKU','text'),('name','Product Name','text'),('category','Category','text'),('location','Location','text'),('quantity','Initial Stock','number'),('reorder_level','Reorder Level','number'),('reorder_qty','Reorder Quantity','number'),('price','Price','number')] %}<div class="col-md-6"><label class="form-label">{{l}}</label><input class="form-control" name="{{n}}" type="{{t}}" required></div>{% endfor %}<div><button class="btn btn-primary">Save Product</button></div></form>{% endblock %}
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="h2">Add Product</h1>
+
+<form method="post" class="row g-3">
+  {% for n,l,t in [('sku','SKU','text'),('name','Product Name','text'),('category','Category','text'),('location','Location','text'),('quantity','Initial Stock','number'),('reorder_level','Reorder Level','number'),('reorder_qty','Reorder Quantity','number'),('price','Price','number')] %}
+  <div class="col-md-6">
+    <label class="form-label" for="{{n}}">{{l}}</label>
+    <input class="form-control" id="{{n}}" name="{{n}}" type="{{t}}" required aria-required="true">
+  </div>
+  {% endfor %}
+  <div>
+    <button class="btn btn-primary">Save Product</button>
+  </div>
+</form>
+{% endblock %}

@@ -3,7 +3,7 @@
 {% block content %}
 <div class="d-flex justify-content-between align-items-center mb-4">
   <div>
-    <h2>📦 Order Details #{{ order.id }}</h2>
+    <h1 class="h2"><span aria-hidden="true">📦</span> Order Details #{{ order.id }}</h1>
     <p class="text-muted mb-0">{{ order.customer }} · {{ order.address }}</p>
   </div>
   <div class="d-flex gap-2 align-items-center">
@@ -22,10 +22,10 @@
 <!-- Priority Analysis (Section 5) -->
 <div class="card shadow-sm p-4 mb-4">
   <div class="d-flex justify-content-between align-items-center mb-3">
-    <h5 class="text-slate-800 font-bold m-0"><i class="bi bi-speedometer2 text-indigo-500 me-2"></i>PRIORITY ANALYSIS</h5>
+    <h2 class="text-slate-800 font-bold m-0 h5"><i class="bi bi-speedometer2 text-indigo-500 me-2" aria-hidden="true"></i>PRIORITY ANALYSIS</h2>
     <form method="post" action="{{ url_for('orders.recalculate', order_id=order.id) }}">
-      <button type="submit" class="btn btn-sm btn-outline-primary font-bold py-1 px-3">
-        <i class="bi bi-arrow-clockwise me-1"></i>Recalculate Priority
+      <button type="submit" class="btn btn-sm btn-outline-primary font-bold py-1 px-3" aria-label="Recalculate Priority score for Order #{{ order.id }}">
+        <i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i>Recalculate Priority
       </button>
     </form>
   </div>
@@ -42,29 +42,30 @@
       <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Score Breakdown</div>
       <div class="table-responsive">
         <table class="table table-sm table-borderless text-xs m-0">
+          <caption class="visually-hidden">Priority score breakdown calculation</caption>
           <tbody>
             <tr>
-              <td class="text-slate-600">Requested Priority ({{ order.requested_priority }})</td>
+              <th scope="row" class="text-slate-600 font-normal">Requested Priority ({{ order.requested_priority }})</th>
               <td class="text-end font-bold text-slate-800">+{{ breakdown.pri_points }}</td>
             </tr>
             <tr>
-              <td class="text-slate-600">Customer Tier ({{ order.customer_tier }})</td>
+              <th scope="row" class="text-slate-600 font-normal">Customer Tier ({{ order.customer_tier }})</th>
               <td class="text-end font-bold text-slate-800">+{{ breakdown.tier_points }}</td>
             </tr>
             <tr>
-              <td class="text-slate-600">SLA Urgency</td>
+              <th scope="row" class="text-slate-600 font-normal">SLA Urgency</th>
               <td class="text-end font-bold text-slate-800">+{{ breakdown.sla_points }}</td>
             </tr>
             <tr>
-              <td class="text-slate-600">Waiting Time</td>
+              <th scope="row" class="text-slate-600 font-normal">Waiting Time</th>
               <td class="text-end font-bold text-slate-800">+{{ breakdown.waiting_points }}</td>
             </tr>
             <tr>
-              <td class="text-slate-600">Stock Risk</td>
+              <th scope="row" class="text-slate-600 font-normal">Stock Risk</th>
               <td class="text-end font-bold text-slate-800">+{{ breakdown.stock_risk_points }}</td>
             </tr>
             <tr class="border-top">
-              <td class="text-slate-900 font-bold">Total Priority Score</td>
+              <th scope="row" class="text-slate-900 font-bold">Total Priority Score</th>
               <td class="text-end font-black text-indigo-600">+{{ order.priority_score }}</td>
             </tr>
           </tbody>
@@ -83,26 +84,27 @@
 
 <!-- Order items & stock shortages (Section 4) -->
 <div class="card shadow-sm p-4 mb-4">
-  <h5 class="text-slate-800 font-bold mb-3"><i class="bi bi-box-seam text-indigo-500 me-2"></i>Ordered Products</h5>
+  <h2 class="text-slate-800 font-bold mb-3 h5"><i class="bi bi-box-seam text-indigo-500 me-2" aria-hidden="true"></i>Ordered Products</h2>
   <div class="table-responsive">
     <table class="table align-middle">
+      <caption class="visually-hidden">Ordered products details, safety levels, and allocation statuses</caption>
       <thead class="table-light">
         <tr>
-          <th>Product</th>
-          <th>Location</th>
-          <th>Requested Qty</th>
-          <th>Allocated Qty</th>
-          <th>Total Stock</th>
-          <th>Reserved Stock</th>
-          <th>Damaged Stock</th>
-          <th>Status</th>
+          <th scope="col">Product</th>
+          <th scope="col">Location</th>
+          <th scope="col">Requested Qty</th>
+          <th scope="col">Allocated Qty</th>
+          <th scope="col">Total Stock</th>
+          <th scope="col">Reserved Stock</th>
+          <th scope="col">Damaged Stock</th>
+          <th scope="col">Status</th>
         </tr>
       </thead>
       <tbody>
         {% for i in items %}
         {% set avail = i.stock - i.reserved - i.damaged %}
         <tr>
-          <td class="fw-bold">{{ i.name }} <span class="text-xs text-muted d-block">{{ i.sku }}</span></td>
+          <th scope="row" class="fw-bold">{{ i.name }} <span class="text-xs text-muted d-block">{{ i.sku }}</span></th>
           <td><span class="badge bg-light text-dark">{{ i.location }}</span></td>
           <td>{{ i.quantity }}</td>
           <td>{{ i.allocated }}</td>
@@ -133,10 +135,10 @@
 
 <!-- Optimized Picking Route (Section 10) -->
 <div class="card shadow-sm p-4 mb-4">
-  <h5 class="text-slate-800 font-bold mb-2"><i class="bi bi-map text-indigo-500 me-2"></i>Optimized picking Route</h5>
+  <h2 class="text-slate-800 font-bold mb-2 h5"><i class="bi bi-map text-indigo-500 me-2" aria-hidden="true"></i>Optimized picking Route</h2>
   <p class="text-xs text-slate-500 mb-3">System-generated shortest route sorted alphabetically by location zone, aisle, and rack</p>
   <div class="p-3 bg-light rounded-xl font-mono text-center font-bold text-slate-700 fs-5 border border-slate-200">
-    <i class="bi bi-signpost-split-fill me-2 text-primary"></i>{{ picking_route }}
+    <i class="bi bi-signpost-split-fill me-2 text-primary" aria-hidden="true"></i>{{ picking_route }}
   </div>
 </div>
 
@@ -144,8 +146,8 @@
 <div class="d-flex gap-2 mb-5">
   {% if order.status in ['Created','Partially Allocated','Out of Stock'] %}
     <form method="post" action="{{ url_for('orders.allocate', order_id=order.id) }}">
-      <button class="btn btn-primary font-bold shadow-sm px-4 py-2">
-        <i class="bi bi-lightning-fill me-1"></i>Check & Allocate Stock
+      <button class="btn btn-primary font-bold shadow-sm px-4 py-2" aria-label="Check and Allocate Stock for Order #{{ order.id }}">
+        <i class="bi bi-lightning-fill me-1" aria-hidden="true"></i>Check & Allocate Stock
       </button>
     </form>
   {% endif %}
@@ -153,8 +155,8 @@
   {% if order.status == 'Allocated' %}
     <form method="post" action="{{ url_for('picking.start') }}">
       <input type="hidden" name="order_id" value="{{ order.id }}">
-      <button class="btn btn-success font-bold shadow-sm px-4 py-2">
-        <i class="bi bi-play-fill me-1"></i>Start Picking Route
+      <button class="btn btn-success font-bold shadow-sm px-4 py-2" aria-label="Start Picking Route for Order #{{ order.id }}">
+        <i class="bi bi-play-fill me-1" aria-hidden="true"></i>Start Picking Route
       </button>
     </form>
   {% endif %}
@@ -166,12 +168,12 @@
   <!-- Interactive Activity Timeline (Section 6) -->
   <div class="col-md-6">
     <div class="card shadow-sm p-4 h-100">
-      <h5 class="text-slate-800 font-bold mb-4"><i class="bi bi-clock-history text-indigo-500 me-2"></i>Order Fulfillment Timeline</h5>
+      <h2 class="text-slate-800 font-bold mb-4 h5"><i class="bi bi-clock-history text-indigo-500 me-2" aria-hidden="true"></i>Order Fulfillment Timeline</h2>
       {% if timeline %}
         <div class="timeline" style="border-left: 2px solid #e2e8f0; margin-left: 12px; padding-left: 20px; position: relative;">
           {% for log in timeline %}
           <div class="mb-4" style="position: relative;">
-            <span style="position: absolute; left: -27px; top: 0; width: 12px; height: 12px; border-radius: 50%; background-color: #6366f1; border: 2px solid #fff; box-shadow: 0 0 0 2px #e2e8f0;"></span>
+            <span style="position: absolute; left: -27px; top: 0; width: 12px; height: 12px; border-radius: 50%; background-color: #6366f1; border: 2px solid #fff; box-shadow: 0 0 0 2px #e2e8f0;" aria-hidden="true"></span>
             <div class="text-xs text-slate-400 font-semibold mb-1">{{ log.timestamp }} · by {{ log.actor }}</div>
             <div class="text-sm font-bold text-slate-800 leading-tight mb-1">{{ log.action }}</div>
             <p class="text-xs text-slate-600 m-0">{{ log.details }}</p>
@@ -180,7 +182,7 @@
         </div>
       {% else %}
         <div class="text-center py-5 text-slate-400 text-sm">
-          <i class="bi bi-calendar-event fs-3 mb-2 d-block"></i>No timeline events logged yet.
+          <i class="bi bi-calendar-event fs-3 mb-2 d-block" aria-hidden="true"></i>No timeline events logged yet.
         </div>
       {% endif %}
     </div>
@@ -189,7 +191,7 @@
   <!-- Dynamic Decisions Card (Section 7) -->
   <div class="col-md-6">
     <div class="card shadow-sm p-4 h-100">
-      <h5 class="text-slate-800 font-bold mb-4"><i class="bi bi-lightbulb text-indigo-500 me-2"></i>Explainable System Decisions</h5>
+      <h2 class="text-slate-800 font-bold mb-4 h5"><i class="bi bi-lightbulb text-indigo-500 me-2" aria-hidden="true"></i>Explainable System Decisions</h2>
       {% if decisions %}
         <div class="flex flex-col gap-3">
           {% for log in decisions %}
@@ -208,7 +210,7 @@
         </div>
       {% else %}
         <div class="text-center py-5 text-slate-400 text-sm">
-          <i class="bi bi-lightbulb-off fs-3 mb-2 d-block"></i>No decisions logged for this order.
+          <i class="bi bi-lightbulb-off fs-3 mb-2 d-block" aria-hidden="true"></i>No decisions logged for this order.
         </div>
       {% endif %}
     </div>

@@ -1,30 +1,33 @@
 {% extends 'base.html' %}
 
 {% block content %}
+<h1 class="visually-hidden">Picking Queue</h1>
+
 <div class="card p-4 border-0 shadow-sm mb-4" style="border-radius: 12px; background-color: #ffffff;">
   <div class="d-flex justify-content-between align-items-center mb-3">
     <div>
-      <h3 class="font-extrabold m-0" style="font-family: 'Outfit', sans-serif; font-weight: 700; color: #1e293b;">Picking Queue</h3>
+      <h2 class="font-extrabold m-0 h3" style="font-family: 'Outfit', sans-serif; font-weight: 700; color: #1e293b;">Picking Queue</h2>
       <p class="text-xs text-slate-400 m-0">Sorted automatically by dynamic system priority score (highest first)</p>
     </div>
   </div>
 
   <div class="table-responsive">
     <table class="table table-hover align-middle m-0">
+      <caption class="visually-hidden">Picking task queue sorted by priority score</caption>
       <thead>
         <tr>
-          <th>Order</th>
-          <th>Customer</th>
-          <th>Priority Level</th>
-          <th>Priority Score</th>
-          <th>Status</th>
-          <th class="text-center" style="width: 160px;">Action</th>
+          <th scope="col">Order</th>
+          <th scope="col">Customer</th>
+          <th scope="col">Priority Level</th>
+          <th scope="col">Priority Score</th>
+          <th scope="col">Status</th>
+          <th scope="col" class="text-center" style="width: 160px;">Action</th>
         </tr>
       </thead>
       <tbody>
         {% for t in tasks %}
         <tr>
-          <td class="font-bold text-slate-800">#{{t.order_id}}</td>
+          <th scope="row" class="font-bold text-slate-800" style="font-weight: 700;">#{{t.order_id}}</th>
           <td>{{t.customer}}</td>
           <td>
             <span class="badge {% if t.calculated_priority == 'Critical' %}bg-danger{% elif t.calculated_priority == 'High' %}bg-warning text-dark{% elif t.calculated_priority == 'Normal' %}bg-primary{% else %}bg-secondary{% endif %} font-bold">
@@ -49,7 +52,7 @@
           <td class="text-center">
             {% if t.status!='Completed' %}
               <form method="post" action="{{url_for('picking.done',task_id=t.id)}}" class="m-0">
-                <button class="btn btn-xs btn-primary font-bold shadow-sm px-3 py-1">Complete Pick</button>
+                <button class="btn btn-xs btn-primary font-bold shadow-sm px-3 py-1" aria-label="Complete Pick for Order #{{t.order_id}}">Complete Pick</button>
               </form>
             {% else %}
               <span class="badge bg-success text-white font-bold">Done</span>

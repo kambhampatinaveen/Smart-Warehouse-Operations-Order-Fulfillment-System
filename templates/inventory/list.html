@@ -1,40 +1,43 @@
 {% extends 'base.html' %}
 
 {% block content %}
+<h1 class="visually-hidden">Inventory Catalog</h1>
+
 <div class="card p-4 border-0 shadow-sm mb-4" style="border-radius: 12px; background-color: #ffffff;">
   <div class="d-flex justify-content-between align-items-center mb-3">
     <div>
-      <h3 class="font-extrabold m-0" style="font-family: 'Outfit', sans-serif; font-weight: 700; color: #1e293b;">Inventory Catalog</h3>
+      <h2 class="font-extrabold m-0 h3" style="font-family: 'Outfit', sans-serif; font-weight: 700; color: #1e293b;">Inventory Catalog</h2>
       <p class="text-xs text-slate-400 m-0">Manage products, physical locations, stock levels, and safety thresholds</p>
     </div>
     <div class="d-flex gap-2">
       <a class="btn btn-sm btn-outline-primary px-3" href="{{url_for('inventory.low')}}">
-        <i class="bi bi-exclamation-octagon me-1"></i>Low Stock
+        <i class="bi bi-exclamation-octagon me-1" aria-hidden="true"></i>Low Stock
       </a>
       <a class="btn btn-sm btn-indigo px-3" href="{{url_for('inventory.add')}}">
-        <i class="bi bi-plus-lg me-1"></i>Add Product
+        <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Add Product
       </a>
     </div>
   </div>
 
   <div class="table-responsive">
     <table class="table table-hover align-middle m-0">
+      <caption class="visually-hidden">Inventory catalog listing product SKU, location, stock status, and adjust actions</caption>
       <thead>
         <tr>
-          <th>SKU</th>
-          <th>Product</th>
-          <th>Location</th>
-          <th class="text-center">Stock</th>
-          <th class="text-center">Reserved</th>
-          <th class="text-center">Available</th>
-          <th>Status</th>
-          <th class="text-center" style="width: 180px;">Adjust Stock</th>
+          <th scope="col">SKU</th>
+          <th scope="col">Product</th>
+          <th scope="col">Location</th>
+          <th scope="col" class="text-center">Stock</th>
+          <th scope="col" class="text-center">Reserved</th>
+          <th scope="col" class="text-center">Available</th>
+          <th scope="col">Status</th>
+          <th scope="col" class="text-center" style="width: 180px;">Adjust Stock</th>
         </tr>
       </thead>
       <tbody>
         {% for x in items %}
         <tr>
-          <td class="font-mono text-xs font-bold text-slate-500">{{x.sku}}</td>
+          <th scope="row" class="font-mono text-xs font-bold text-slate-500" style="font-weight: 700;">{{x.sku}}</th>
           <td class="font-bold text-slate-800">{{x.name}}</td>
           <td>
             <span class="badge bg-light text-dark font-mono">{{x.location}}</span>
@@ -53,8 +56,9 @@
           </td>
           <td>
             <form method="post" action="{{url_for('inventory.adjust',product_id=x.id)}}" class="d-flex gap-1 align-items-center">
-              <input class="form-control form-control-sm text-center" name="delta" type="number" placeholder="±qty" style="width: 70px; border-radius: 4px;" required>
-              <button class="btn btn-xs btn-outline-primary py-1 px-2.5 font-bold text-xs" style="border-radius: 4px;">Update</button>
+              <label for="delta-{{x.id}}" class="visually-hidden">Adjust Quantity for {{x.name}}</label>
+              <input id="delta-{{x.id}}" class="form-control form-control-sm text-center" name="delta" type="number" placeholder="±qty" style="width: 70px; border-radius: 4px;" required aria-required="true">
+              <button class="btn btn-xs btn-outline-primary py-1 px-2.5 font-bold text-xs" style="border-radius: 4px;" aria-label="Update stock for {{x.name}}">Update</button>
             </form>
           </td>
         </tr>

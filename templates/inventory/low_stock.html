@@ -1,1 +1,30 @@
-{% extends 'base.html' %}{% block content %}<h2>🚨 Low / Out of Stock</h2><p class="text-muted">Recommended replenishment based on reorder levels.</p><table class="table"><tr><th>SKU</th><th>Product</th><th>Available</th><th>Reorder Level</th><th>Recommendation</th></tr>{% for x in items %}<tr><td>{{x.sku}}</td><td>{{x.name}}</td><td>{{x.available}}</td><td>{{x.reorder_level}}</td><td><b>Order {{x.reorder_qty}} units</b></td></tr>{% endfor %}</table>{% endblock %}
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="h2"><span aria-hidden="true">🚨</span> Low / Out of Stock</h1>
+<p class="text-muted">Recommended replenishment based on reorder levels.</p>
+
+<table class="table">
+  <caption class="visually-hidden">Low or out of stock items with reorder recommendations</caption>
+  <thead>
+    <tr>
+      <th scope="col">SKU</th>
+      <th scope="col">Product</th>
+      <th scope="col">Available</th>
+      <th scope="col">Reorder Level</th>
+      <th scope="col">Recommendation</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for x in items %}
+    <tr>
+      <th scope="row" class="font-normal">{{x.sku}}</th>
+      <td>{{x.name}}</td>
+      <td>{{x.available}}</td>
+      <td>{{x.reorder_level}}</td>
+      <td><b>Order {{x.reorder_qty}} units</b></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

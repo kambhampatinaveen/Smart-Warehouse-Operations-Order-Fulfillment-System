@@ -3,7 +3,7 @@
 {% block content %}
 <div class="d-flex justify-content-between align-items-center mb-4">
   <div>
-    <h2>🆕 Create New Order</h2>
+    <h1 class="h2"><span aria-hidden="true">🆕</span> Create New Order</h1>
     <p class="text-muted mb-0">Specify order details, priority requests, customer tiers, and SLA limits</p>
   </div>
   <a class="btn btn-outline-secondary" href="{{ url_for('orders.index') }}">Back to Orders</a>
@@ -11,27 +11,27 @@
 
 <form method="post" class="card p-4 shadow-sm max-w-lg mx-auto">
   <div class="mb-3">
-    <label class="form-label font-medium text-slate-700">Customer Name</label>
-    <input name="customer" class="form-control" required placeholder="e.g. Acme Corp">
+    <label class="form-label font-medium text-slate-700" for="customer">Customer Name</label>
+    <input id="customer" name="customer" class="form-control" required placeholder="e.g. Acme Corp" aria-required="true">
   </div>
   
   <div class="mb-3">
-    <label class="form-label font-medium text-slate-700">Customer Tier</label>
-    <select name="customer_tier" class="form-select">
+    <label class="form-label font-medium text-slate-700" for="customer_tier">Customer Tier</label>
+    <select id="customer_tier" name="customer_tier" class="form-select">
       <option value="Standard" selected>Standard</option>
       <option value="Premium">Premium (+10 Priority points)</option>
     </select>
   </div>
 
   <div class="mb-3">
-    <label class="form-label font-medium text-slate-700">Address</label>
-    <input name="address" class="form-control" value="Vijayawada, AP" required>
+    <label class="form-label font-medium text-slate-700" for="address">Address</label>
+    <input id="address" name="address" class="form-control" value="Vijayawada, AP" required aria-required="true">
   </div>
 
   <div class="row g-3 mb-3">
     <div class="col-6">
-      <label class="form-label font-medium text-slate-700">Requested Priority</label>
-      <select name="priority" class="form-select">
+      <label class="form-label font-medium text-slate-700" for="priority">Requested Priority</label>
+      <select id="priority" name="priority" class="form-select">
         <option value="Urgent">Urgent (40pts)</option>
         <option value="High">High (28pts)</option>
         <option value="Normal" selected>Normal (15pts)</option>
@@ -39,8 +39,8 @@
       </select>
     </div>
     <div class="col-6">
-      <label class="form-label font-medium text-slate-700">SLA Duration (Hours)</label>
-      <select name="sla_hours" class="form-select">
+      <label class="form-label font-medium text-slate-700" for="sla_hours">SLA Duration (Hours)</label>
+      <select id="sla_hours" name="sla_hours" class="form-select">
         <option value="0.5">30 Minutes (+50pts)</option>
         <option value="1">1 Hour (+40pts)</option>
         <option value="2">2 Hours (+30pts)</option>
@@ -51,8 +51,8 @@
   </div>
 
   <div class="mb-3">
-    <label class="form-label font-medium text-slate-700">Product Selection</label>
-    <select name="product_id" class="form-select">
+    <label class="form-label font-medium text-slate-700" for="product_id">Product Selection</label>
+    <select id="product_id" name="product_id" class="form-select">
       {% for p in products %}
       <option value="{{p.id}}">{{p.sku}} - {{p.name}}</option>
       {% endfor %}
@@ -60,8 +60,8 @@
   </div>
 
   <div class="mb-4">
-    <label class="form-label font-medium text-slate-700">Requested Quantity</label>
-    <input name="quantity" type="number" min="1" class="form-control" required placeholder="e.g. 5">
+    <label class="form-label font-medium text-slate-700" for="quantity">Requested Quantity</label>
+    <input id="quantity" name="quantity" type="number" min="1" class="form-control" required placeholder="e.g. 5" aria-required="true">
   </div>
 
   <button class="btn btn-primary w-full py-2.5 font-bold shadow-sm">

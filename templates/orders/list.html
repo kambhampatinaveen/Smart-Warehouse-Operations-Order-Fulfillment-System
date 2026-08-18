@@ -1,33 +1,36 @@
 {% extends 'base.html' %}
 
 {% block content %}
+<h1 class="visually-hidden">Orders Registry</h1>
+
 <div class="card p-4 border-0 shadow-sm mb-4" style="border-radius: 12px; background-color: #ffffff;">
   <div class="d-flex justify-content-between align-items-center mb-3">
     <div>
-      <h3 class="font-extrabold m-0" style="font-family: 'Outfit', sans-serif; font-weight: 700; color: #1e293b;">Orders Registry</h3>
+      <h2 class="font-extrabold m-0 h3" style="font-family: 'Outfit', sans-serif; font-weight: 700; color: #1e293b;">Orders Registry</h2>
       <p class="text-xs text-slate-400 m-0">Fulfill customer orders, allocate stock, check SLA deadlines, and monitor fulfillment steps</p>
     </div>
     <a class="btn btn-sm btn-indigo px-3" href="{{url_for('orders.create')}}">
-      <i class="bi bi-plus-lg me-1"></i>New Order
+      <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>New Order
     </a>
   </div>
 
   <div class="table-responsive">
     <table class="table table-hover align-middle m-0">
+      <caption class="visually-hidden">Orders registry listing active orders, their customer, priority, score, and status</caption>
       <thead>
         <tr>
-          <th>Order ID</th>
-          <th>Customer</th>
-          <th>Requested Priority</th>
-          <th>System Priority Score</th>
-          <th>Status</th>
-          <th class="text-center" style="width: 120px;">Action</th>
+          <th scope="col">Order ID</th>
+          <th scope="col">Customer</th>
+          <th scope="col">Requested Priority</th>
+          <th scope="col">System Priority Score</th>
+          <th scope="col">Status</th>
+          <th scope="col" class="text-center" style="width: 120px;">Action</th>
         </tr>
       </thead>
       <tbody>
         {% for o in orders %}
         <tr>
-          <td class="font-bold text-slate-800">#{{o.id}}</td>
+          <th scope="row" class="font-bold text-slate-800" style="font-weight: 700;">#{{o.id}}</th>
           <td>{{o.customer}}</td>
           <td>
             <span class="badge text-bg-{{'danger' if o.requested_priority=='Urgent' else 'warning' if o.requested_priority=='High' else 'secondary'}} text-white">
@@ -50,7 +53,7 @@
             <span class="badge bg-light text-dark font-bold">{{o.status}}</span>
           </td>
           <td class="text-center">
-            <a class="btn btn-xs btn-outline-primary py-1 px-3 font-bold text-xs" style="border-radius: 4px;" href="{{url_for('orders.details',order_id=o.id)}}">Open</a>
+            <a class="btn btn-xs btn-outline-primary py-1 px-3 font-bold text-xs" style="border-radius: 4px;" href="{{url_for('orders.details',order_id=o.id)}}" aria-label="Open details for Order #{{o.id}}">Open</a>
           </td>
         </tr>
         {% endfor %}
